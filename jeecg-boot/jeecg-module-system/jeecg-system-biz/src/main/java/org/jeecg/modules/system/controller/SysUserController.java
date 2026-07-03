@@ -110,7 +110,7 @@ public class SysUserController {
     private JeecgRedisClient jeecgRedisClient;
     @Autowired
     private JeecgBaseConfig jeecgBaseConfig;
-    
+
     /**
      * 获取租户下用户数据（支持租户隔离）
      * @param user
@@ -287,7 +287,7 @@ public class SysUserController {
 		baseCommonService.addLog("批量删除用户， ids： " +ids ,CommonConstant.LOG_TYPE_2, 3);
         List<String> userNameList = sysUserService.userIdToUsername(Arrays.asList(ids.split(",")));
 		this.sysUserService.deleteBatchUsers(ids);
-		
+
         // 用户变更，触发同步工作流
         if (!userNameList.isEmpty()) {
             String joinedString = String.join(",", userNameList);
@@ -534,6 +534,17 @@ public class SysUserController {
         IPage<SysUser> pageList = sysUserDepartService.queryDepartUserPageList(departId, username, realname, pageSize, pageNo,id,isMultiTranslate);
         return Result.OK(pageList);
     }
+
+	/**
+	 * 用户选择组件专用 查询全量用户（不分页），仅启用用户，可按部门（含子部门）过滤
+	 *
+	 * @param departId 部门id，为空时查询全量
+	 * @return 用户列表
+	 */
+	@RequestMapping(value = "/queryAllUsers", method = RequestMethod.GET)
+	public Result<List<SysUser>> queryAllUsers(@RequestParam(name = "departId", required = false) String departId) {
+		return Result.OK(sysUserService.queryAllUsers(departId));
+	}
 
     /**
      * 导出excel
@@ -918,7 +929,7 @@ public class SysUserController {
 
     /**
      * 通讯录点击用户获取用户详情（包含用户基本信息、部门全路径、主岗位兼职岗位全路径）
-     * 
+     *
      * @param userId
      * @return
      */
@@ -936,7 +947,7 @@ public class SysUserController {
         }
         return result;
     }
-    
+
     /**
      * 给指定部门添加对应的用户
      */
@@ -1030,7 +1041,7 @@ public class SysUserController {
         }
         return result;
     }
-    
+
     /**
          *  查询当前用户的所有部门/当前部门编码
      * @return
@@ -1053,12 +1064,12 @@ public class SysUserController {
         return result;
     }
 
-    
+
 
 
 	/**
 	 * 用户注册接口
-	 * 
+	 *
 	 * @param jsonObject
 	 * @param user
 	 * @return
@@ -1120,7 +1131,7 @@ public class SysUserController {
         if(oConvertUtils.isEmpty(realname)){
             realname = username;
         }
-        
+
 		try {
 			user.setCreateTime(new Date());// 设置创建时间
 			String salt = oConvertUtils.randomGen(8);
@@ -1227,7 +1238,7 @@ public class SysUserController {
 		result.setSuccess(true);
 		return result;
 	}
-	
+
 	/**
 	 * 用户更改密码
 	 */
@@ -1266,7 +1277,7 @@ public class SysUserController {
             result.setSuccess(false);
             return result;
         }
-        
+
         if(!smscode.equals(object.toString())) {
         	result.setMessage("短信验证码不匹配！");
             result.setSuccess(false);
@@ -1293,11 +1304,11 @@ public class SysUserController {
             return result;
         }
     }
-	
+
 
 	/**
 	 * 根据TOKEN获取用户的部分信息（返回的数据是可供表单设计器使用的数据）
-	 * 
+	 *
 	 * @return
 	 */
 	@GetMapping("/getUserSectionInfoByToken")
@@ -1308,7 +1319,7 @@ public class SysUserController {
 			if (oConvertUtils.isEmpty(token)) {
 				 username = JwtUtil.getUserNameByToken(request);
 			} else {
-				 username = JwtUtil.getUsername(token);				
+				 username = JwtUtil.getUsername(token);
 			}
 
 			log.debug(" ------ 通过令牌获取部分用户信息，当前用户： " + username);
@@ -1337,7 +1348,7 @@ public class SysUserController {
 			return Result.error(500, "查询失败:" + e.getMessage());
 		}
 	}
-	
+
 	/**
 	 * 【APP端接口】获取用户列表  根据用户名和真实名 模糊匹配
 	 * @param keyword
@@ -1374,7 +1385,7 @@ public class SysUserController {
 			log.error(e.getMessage(), e);
 			return Result.error(500, "查询失败:" + e.getMessage());
 		}
-		
+
 	}
 
     /**
@@ -1668,7 +1679,7 @@ public class SysUserController {
         }
         return ls;
     }
-    
+
     /**
      * 聊天 创建聊天组件专用  根据用户账号、用户姓名、部门id分页查询
      * @param departId 部门id
@@ -1916,7 +1927,7 @@ public class SysUserController {
         Integer tenantId = sysUser.getLoginTenantId();
         LoginUser loginUser = LoginUserUtils.getSessionUser();
         String userId = loginUser.getId();
-        
+
         // 判断 指定的租户ID是不是当前登录用户的租户
         LambdaQueryWrapper<SysUserTenant> query = new LambdaQueryWrapper<>();
         query.eq(SysUserTenant::getTenantId, tenantId);
@@ -1925,7 +1936,7 @@ public class SysUserController {
         if(null == one){
             return result.error500("非租户下的用户，不允许修改！");
         }
-        
+
         // 修改 loginTenantId
         LambdaQueryWrapper<SysUser> update = new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getId, userId);
@@ -1933,7 +1944,7 @@ public class SysUserController {
         updateUser.setLoginTenantId(tenantId);
         sysUserService.update(updateUser, update);
         return Result.ok();
-    } 
+    }
 
     /**
      * 应用用户导出
@@ -1944,7 +1955,7 @@ public class SysUserController {
     public ModelAndView exportAppUser(HttpServletRequest request) {
         return sysUserService.exportAppUser(request);
     }
-    
+
    /**
      * 应用用户导入
      * @param request
@@ -2042,7 +2053,7 @@ public class SysUserController {
 
     /**
      * 获取上传文件的进度
-     * 
+     *
      * @param fileKey
      * @param type
      * @return
@@ -2069,7 +2080,7 @@ public class SysUserController {
         if (jeecgBaseConfig.getFirewall() == null || Boolean.FALSE.equals((jeecgBaseConfig.getFirewall().getEnableDefaultPwdCheck()))) {
             return Result.OK("no");
         }
-        
+
         LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
         SysUser user = sysUserService.getById(sysUser.getId());
         String passwordEncode = PasswordUtil.encrypt(user.getUsername(), PasswordConstant.DEFAULT_PASSWORD, user.getSalt());

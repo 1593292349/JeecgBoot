@@ -37,7 +37,7 @@ public interface ISysUserService extends IService<SysUser> {
 
 	/**
 	 * 查询用户数据列表
-	 * 
+	 *
 	 * @param req
 	 * @param queryWrapper
 	 * @param pageSize
@@ -45,7 +45,16 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @return
 	 */
 	Result<IPage<SysUser>> queryPageList(HttpServletRequest req, QueryWrapper<SysUser> queryWrapper, Integer pageSize, Integer pageNo);
-	
+
+	/**
+	 * 查询全量用户（不分页），仅启用用户，可按部门（含子部门）过滤
+	 *
+	 * @param departId 部门id，为空时查询全量
+	 * @return 用户列表
+	 */
+	List<SysUser> queryAllUsers(String departId);
+
+
 	/**
 	 * 重置密码
 	 *
@@ -85,15 +94,15 @@ public interface ISysUserService extends IService<SysUser> {
      * @return SysUser
      */
 	public SysUser getUserByName(String username);
-	
+
 	/**
 	 * 添加用户和用户角色关系
 	 * @param user
 	 * @param roles
 	 */
 	public void addUserWithRole(SysUser user,String roles);
-	
-	
+
+
 	/**
 	 * 修改用户和用户角色关系
 	 * @param user
@@ -116,7 +125,7 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @return
 	 */
 	public SysRoleIndex getDynamicIndexByUserRole(String username,String version);
-	
+
 	/**
 	  * 查询用户信息包括 部门信息
 	 * @param username
@@ -187,7 +196,7 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @return 角色集合
 	 */
 	Set<String> getUserRolesSet(String username);
-	
+
 	/**
 	 * 通过用户名获取用户角色集合
 	 *
@@ -203,14 +212,14 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @return 权限集合
 	 */
 	Set<String> getUserPermissionsSet(String userId);
-	
+
 	/**
 	 * 根据用户名设置部门ID
 	 * @param username
 	 * @param orgCode
 	 */
 	void updateUserDepart(String username,String orgCode,Integer loginTenantId);
-	
+
 	/**
 	 * 根据手机号获取用户名和密码
      * @param phone 手机号
@@ -240,7 +249,7 @@ public interface ISysUserService extends IService<SysUser> {
 	 * @param departs
 	 */
 	void editUserWithDepart(SysUser user, String departs);
-	
+
 	/**
 	   * 校验用户是否有效
 	 * @param sysUser
@@ -394,7 +403,7 @@ public interface ISysUserService extends IService<SysUser> {
 	 */
 	void changeDepartChargePerson(JSONObject json);
 	//--- author:taoyan date:20221231 for: QQYUN-3515【应用】应用下的组织机构管理功能，细节实现 ---
-	
+
 	/**
 	 * 编辑租户用户
 	 * @param sysUser
@@ -432,7 +441,7 @@ public interface ISysUserService extends IService<SysUser> {
 
 	/**
 	 * 修改手机号
-	 * 
+	 *
 	 * @param json
 	 * @param username
 	 */
@@ -440,7 +449,7 @@ public interface ISysUserService extends IService<SysUser> {
 
 	/**
 	 * 发送短信验证码
-	 * 
+	 *
 	 * @param jsonObject
 	 * @param username 用户名
 	 * @param ipAddress ip地址
@@ -493,7 +502,7 @@ public interface ISysUserService extends IService<SysUser> {
 
     /**
      * 查询部门、岗位下的用户 包括子部门下的用户
-     * 
+     *
      * @param orgCode
      * @param userParams
      * @param page

@@ -20,12 +20,12 @@ import java.util.List;
  * <p>
  * 部门 Mapper 接口
  * <p>
- * 
+ *
  * @Author: Steve
  * @Since：   2019-01-22
  */
 public interface SysDepartMapper extends BaseMapper<SysDepart> {
-	
+
 	/**
 	 * 根据用户ID查询部门集合
      * @param userId 用户id
@@ -40,7 +40,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 	 * @return
 	 */
 	public List<SysDepart> queryDepartsByUsername(@Param("username") String username);
-	
+
 	/**
 	 * 根据用户名查询部门
 	 *
@@ -56,7 +56,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
      */
 	@Select("select id from sys_depart where org_code=#{orgCode}")
 	public String queryDepartIdByOrgCode(@Param("orgCode") String orgCode);
-	
+
     /**
      * 通过部门id，查询部门下的用户的账号
      * @param departIds 部门ID集合
@@ -181,7 +181,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据多个部门id获取部门数据
-     * 
+     *
      * @param departIds
      * @return
      */
@@ -198,7 +198,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据父级id/职级/部门id获取部门岗位信息
-     * 
+     *
      * @param parentId
      * @param postLevel
      * @param departId
@@ -215,7 +215,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据部门id查询部门信息
-     
+
      * @param departId
      * @return 部门岗位信息
      */
@@ -223,7 +223,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据父级部门id查询部门信息
-     
+
      * @param orgCode
      * @return 部门岗位信息
      */
@@ -238,7 +238,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据父级部门id和职务名称查找部门id
-     * 
+     *
      * @param parentId
      * @param postName
      * @return
@@ -247,7 +247,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据部门id 获取职级名称
-     * 
+     *
      * @param depId
      * @return
      */
@@ -255,7 +255,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据部门code获取部门数据
-     * 
+     *
      * @param orgCode
      * @return
      */
@@ -264,7 +264,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据部门父id获取部门岗位数据
-     * 
+     *
      * @param parentIds
      * @return
      */
@@ -272,7 +272,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据用户id集合获取用户的兼职岗位信息
-     * 
+     *
      * @param userIdList
      * @return
      */
@@ -280,7 +280,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 获取没有父级id的部门数据
-     * 
+     *
      * @return
      */
     @Select("select id, org_code, depart_order from sys_depart where parent_id is null or parent_id = '' order by depart_order,create_time desc")
@@ -288,7 +288,7 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 根据父级id统计子节点数量
-     * 
+     *
      * @param parentId
      * @return
      */
@@ -305,10 +305,18 @@ public interface SysDepartMapper extends BaseMapper<SysDepart> {
 
     /**
      * 获取负责部门
-     * 
+     *
      * @param page
      * @param departId
      * @return
      */
     List<SysUser> getDepartmentHead(@Param("page") Page<SysUser> page, @Param("departId") String departId);
+
+	/**
+	 * 查询部门及全部下级部门id（按parent_id递归，不依赖org_code编码规则）
+	 *
+	 * @param departId 部门id
+	 * @return 部门id列表（含自身）
+	 */
+	List<String> querySubDepartIds(@Param("departId") String departId);
 }

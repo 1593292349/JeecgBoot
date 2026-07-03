@@ -29,14 +29,14 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 	 * @return
 	 */
 	public SysUser getUserByName(@Param("username") String username);
-	
+
 	/**
 	  * 通过用户账号查询用户Id
 	 * @param username
 	 * @return
 	 */
 	public String getUserIdByName(@Param("username") String username);
-	
+
 	/**
 	  * 通过用户账号查询用户Id
 	 * @param userIds
@@ -86,22 +86,22 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 	 * @return
 	 */
 	IPage<SysUser> getUserByRoleId(Page page, @Param("roleId") String roleId, @Param("username") String username, @Param("realname") String realname);
-	
+
 	/**
 	 * 根据用户名设置部门ID
 	 * @param username
 	 * @param orgCode
 	 */
 	void updateUserDepart(@Param("username") String username,@Param("orgCode") String orgCode, @Param("loginTenantId") Integer loginTenantId);
-	
+
 	/**
 	 * 根据手机号查询用户信息
 	 * @param phone
 	 * @return
 	 */
 	public SysUser getUserByPhone(@Param("phone") String phone);
-	
-	
+
+
 	/**
 	 * 根据邮箱查询用户信息
 	 * @param email
@@ -174,7 +174,7 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
      */
     @Deprecated
     int updateNullByEmptyString(@Param("fieldName") String fieldName);
-    
+
 	/**
 	 *  根据部门Ids,查询部门下用户信息
 	 * @param departIds
@@ -207,16 +207,16 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 	 * @return
 	 */
 	List<SysUser> getTenantQuitList(@Param("tenantId") Integer tenantId);
-	
+
 	/**
 	 * 获取租户下的有效用户ids
 	 * @param tenantId
 	 * @return
 	 */
 	List<String> getTenantUserIdList(@Param("tenantId") Integer tenantId);
-	
+
 	/**
-	 * 根据部门id和租户id获取用户数据 
+	 * 根据部门id和租户id获取用户数据
 	 * @param departIds
 	 * @param tenantId
 	 * @return
@@ -234,7 +234,7 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 
     /**
      * 查询部门、岗位下的用户 包括子部门下的用户
-     * 
+     *
      * @param page
      * @param orgCode
      * @param userParams
@@ -244,7 +244,7 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 
     /**
      * 根据部门id和用户名获取部门岗位用户分页列表
-     * 
+     *
      * @param page
      * @param userIdList
      * @return
@@ -264,11 +264,19 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 
     /**
      * 查询部门下的用户包括子部门下的用户
-     * 
+     *
      * @param page
      * @param orgCode
      * @param userParams
      * @return
      */
     List<SysUserSysDepPostModel> queryDepartUserByOrgCode(@Param("page") IPage page, @Param("orgCode") String orgCode, @Param("userParams") SysUser userParams);
+
+	/**
+	 * 查询全量用户（不分页），仅启用用户，可按部门（含下级部门）过滤，同时返回所属部门代号
+	 *
+	 * @param depIds 部门id列表，为空时查询全量
+	 * @return 用户列表
+	 */
+	List<SysUser> queryAllUsers(@Param("depIds") List<String> depIds);
 }

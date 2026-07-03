@@ -20,7 +20,7 @@
             )
         )
     </select>
-    
+
     <!-- 根据username查询所拥有的部门 -->
     <select id="queryDepartsByUserId" parameterType="String" resultType="java.lang.String">
         SELECT id
@@ -80,7 +80,7 @@
     <select id="queryCompByOrgCode" resultType="org.jeecg.modules.system.entity.SysDepart">
 		select * from sys_depart where del_flag = '0' and org_category='1' and org_code= #{orgCode,jdbcType=VARCHAR}
 	</select>
-    
+
     <!--通过父级id和租户id查询部门-->
     <select id="queryBookDepTreeSync" resultType="org.jeecg.modules.system.entity.SysDepart">
         SELECT * FROM sys_depart
@@ -120,7 +120,7 @@
         </choose>
         ORDER BY org_code DESC
     </select>
-    
+
     <!--获取父级部门的数据-->
     <select id="getDepartList" resultType="org.jeecg.modules.system.vo.lowapp.ExportDepartVo">
         SELECT id,depart_name,parent_id FROM sys_depart
@@ -137,10 +137,10 @@
         </choose>
         ORDER BY depart_order DESC
     </select>
-    
+
     <!--根据部门名称和租户id获取部门数据-->
     <select id="getDepartByName" resultType="org.jeecg.modules.system.entity.SysDepart">
-        SELECT id,depart_name,org_code,parent_id FROM sys_depart 
+        SELECT id,depart_name,org_code,parent_id FROM sys_depart
         where
         depart_name = #{departName}
         <if test="null != tenantId and 0 != tenantId">
@@ -151,7 +151,7 @@
         </if>
         order by create_time desc
     </select>
-    
+
     <!--根据用户id获取用户id和部门名称-->
     <select id="getUserDepartByTenantUserId" resultType="org.jeecg.modules.system.vo.SysUserDepVo">
         SELECT sd.depart_name, sud.user_id, sd.id as deptId, sd.parent_id
@@ -164,7 +164,7 @@
         AND sd.tenant_id = #{tenantId}
         order by sd.org_code;
     </select>
-    
+
     <!--根据部门名称和租户id获取分页部门数据-->
     <select id="getDepartPageByName" resultType="org.jeecg.modules.system.entity.SysDepart">
         SELECT id,depart_name,org_code,parent_id FROM sys_depart
@@ -176,7 +176,7 @@
         </if>
         ORDER BY create_time DESC
     </select>
-    
+
     <!--通过部门id，查询部门下的用户的账号 -->
     <select id="queryUserAccountByDepartIds" resultType="java.lang.String">
         select username from sys_user where id in (select user_id from sys_user_depart where dep_id in
@@ -185,7 +185,7 @@
         </foreach>
         )
     </select>
-    
+
     <!--系统后台导出，根据父级id和租户id查询部门数据-->
     <select id="getSysDepartList" resultType="org.jeecg.modules.system.vo.SysDepartExportVo">
         SELECT id,depart_name,parent_id,depart_name_en,depart_order,description,org_category,org_code,mobile,fax,address,memo, position_id FROM sys_depart
@@ -208,7 +208,7 @@
         </if>
         ORDER BY depart_order DESC
     </select>
-    
+
     <!--根据多个部门id获取部门数据-->
 	<select id="getDepartByIds" resultType="org.jeecg.modules.system.vo.SysUserDepVo">
         SELECT id,depart_name,org_code,parent_id FROM sys_depart
@@ -221,7 +221,7 @@
             </foreach>
         </if>
     </select>
-    
+
     <!--根据用户id获取部门信息-->
 	<select id="getUserDepartByUserId" resultType="org.jeecg.modules.system.vo.SysUserDepVo">
         SELECT sd.depart_name, sud.user_id, sd.id as deptId, sd.parent_id, sd.org_category
@@ -233,12 +233,12 @@
         </foreach>
         order by sd.org_code;
     </select>
-    
+
     <!--根据父级id/职级/部门id获取部门岗位信息-->
 	<select id="getDepartPositionByParentId" resultType="org.jeecg.modules.system.entity.SysDepart">
         select sd.depart_name, sd.id, sd.iz_leaf, sd.org_category, sd.parent_id, sd.org_code from sys_depart sd left join sys_position sp on sd.position_id = sp.id
         where sd.parent_id = #{parentId}
-        and sd.org_category = '3' 
+        and sd.org_category = '3'
         <if test="postLevel != null">
             and sp.post_level <![CDATA[ < ]]> #{postLevel}
         </if>
@@ -247,21 +247,21 @@
         </if>
         order by sd.depart_order,sd.create_time desc
     </select>
-    
+
     <!--根据部门id获取部门信息-->
 	<select id="getDepartPostByDepartId" resultType="org.jeecg.modules.system.vo.SysDepartPositionVo">
         select depart_name as positionName,id,iz_leaf,parent_id,org_category,org_code, dep_post_parent_id from sys_depart
         where id = #{departId}
     </select>
-    
+
     <!--根据部门编码查询部门信息-->
 	<select id="getDepartPostByOrgCode" resultType="org.jeecg.modules.system.vo.SysDepartPositionVo">
         select depart_name as positionName,id,iz_leaf,parent_id,org_category,org_code, dep_post_parent_id from sys_depart
-        where org_code like #{orgCode} 
+        where org_code like #{orgCode}
         and org_category = '3'
         order by depart_order,create_time desc
     </select>
-    
+
     <!--根据部门id获取部门编码-->
 	<select id="getDepCodeByDepIds" resultType="java.lang.String">
         SELECT org_code
@@ -271,7 +271,7 @@
             #{item}
         </foreach>
     </select>
-    
+
     <!--  根据父级部门id和职务名称查找部门id  -->
 	<select id="getDepIdByDepIdAndPostName" resultType="java.lang.String">
         SELECT id FROM sys_depart
@@ -283,7 +283,7 @@
         select sp.name from sys_depart sd join sys_position sp on sd.position_id = sp.id
         where sd.id = #{depId}
     </select>
-    
+
     <!-- 根据部门父id获取部门岗位数据 -->
 	<select id="getDepartPositionByParentIds" resultType="org.jeecg.modules.system.entity.SysDepart">
         select sd.depart_name, sd.id, sd.iz_leaf, sd.org_category, sd.parent_id, sd.org_code from sys_depart sd left join sys_position sp on sd.position_id = sp.id
@@ -294,7 +294,7 @@
         and sd.org_category = '3'
         order by sd.depart_order,sd.create_time desc
     </select>
-    
+
     <!-- 根据用户id集合获取用户的兼职岗位信息 -->
 	<select id="getDepartOtherPostByUserIds" resultType="org.jeecg.modules.system.model.SysUserSysDepPostModel">
         select sudp.user_id as id, sudp.dep_id as otherDepPostId, sd.org_code
@@ -305,7 +305,7 @@
             #{item}
         </foreach>
     </select>
-    
+
     <!-- 获取负责部门 -->
     <select id="getDepartmentHead" resultType="org.jeecg.modules.system.entity.SysUser">
         select id, realname, avatar, sex, telephone, phone, main_dep_post_id, iz_hide_contact, sort, create_time from sys_user
@@ -314,4 +314,14 @@
         and depart_ids like #{bindDepartId}
         order by sort,create_time desc
     </select>
+
+	<!-- 查询部门及全部下级部门id（按parent_id递归，不依赖org_code编码规则） -->
+	<select id="querySubDepartIds" resultType="java.lang.String">
+		WITH RECURSIVE dept_tree(id) AS (
+			SELECT id FROM sys_depart WHERE id = #{departId} AND del_flag = '0'
+			UNION ALL
+			SELECT d.id FROM sys_depart d INNER JOIN dept_tree t ON d.parent_id = t.id WHERE d.del_flag = '0'
+		)
+		SELECT id FROM dept_tree
+	</select>
 </mapper>
