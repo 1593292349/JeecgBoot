@@ -80,6 +80,8 @@ import RoleSelectInput from './jeecg/components/roleSelect/RoleSelectInput.vue';
 import JSelectUserByDeptPost from './jeecg/components/JSelectUserByDeptPost.vue';
 import JDatePickerMultiple from './jeecg/components/JDatePickerMultiple.vue';
 import {DatePickerInFilter, CascaderPcaInFilter} from "@/components/InFilter";
+import CustomUserSelect from '/@/custom/components/CustomUserSelect/index.vue';
+import CustomDeptSelect from '/@/custom/components/CustomDeptSelect/index.vue';
 
 const componentMap = new Map<ComponentType, Component>();
 
@@ -178,6 +180,8 @@ componentMap.set('RoleSelect', RoleSelectInput);
 componentMap.set('JInputSelect', JInputSelect);
 componentMap.set('JSelectDepartPost', JSelectDepartPost);
 componentMap.set('JSelectUserByDeptPost', JSelectUserByDeptPost);
+componentMap.set('CustomUserSelect', CustomUserSelect);
+componentMap.set('CustomDeptSelect', CustomDeptSelect);
 
 
 

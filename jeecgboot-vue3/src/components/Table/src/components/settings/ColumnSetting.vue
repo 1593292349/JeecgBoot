@@ -200,8 +200,7 @@
           checkIndex,
           restAfterOptions,
         },
-        setColumns,
-        handleColumnFixed
+        setColumns
       );
 
       watchEffect(() => {
@@ -277,7 +276,7 @@
           // ) as BasicColumn[];
 
           unref(plainOptions).forEach((item: BasicColumn) => {
-            const findItem = columns.find((col: BasicColumn) => col.dataIndex === item.dataIndex);
+            const findItem = columns.find((col: BasicColumn) => (col.key || col.dataIndex) === (item.key || item.dataIndex));
             if (findItem) {
               item.fixed = findItem.fixed;
             }
@@ -343,7 +342,7 @@
           plainOptions.value = unref(cachePlainOptions);
           plainSortOptions.value = unref(cachePlainOptions);
           restAfterOptions.value = columns;
-          if (sortableOrder.value) {
+          if (sortableOrder.value && sortable) {
             sortable.sort(sortableOrder.value);
           }
           resetSetting();
@@ -419,7 +418,8 @@
 
         const columns = getColumns() as BasicColumn[];
         const isFixed = item.fixed === fixed ? false : fixed;
-        const index = columns.findIndex((col) => col.dataIndex === item.dataIndex);
+        // 代码逻辑说明: 按唯一标识（优先 key）定位列，支持同 dataIndex 的多列
+        const index = columns.findIndex((col) => (col.key || col.dataIndex) === (item.key || item.dataIndex));
         if (index !== -1) {
           columns[index].fixed = isFixed;
         }
@@ -428,7 +428,7 @@
         if (isFixed && !item.width) {
           item.width = 100;
         }
-        table.setCacheColumnsByField?.(item.dataIndex as string, { fixed: isFixed });
+        // 固定状态只由当前列集与列设置缓存维护，不写回列定义（getCacheColumns），否则重置时无法恢复列定义的 fixed
         setColumns(columns);
       }
 

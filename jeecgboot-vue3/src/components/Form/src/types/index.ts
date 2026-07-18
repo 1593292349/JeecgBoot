@@ -161,5 +161,7 @@ export type ComponentType =
   | 'RangeTime'
   | 'JRangeNumber'
   | 'JLinkTableCard'
-  | 'JInputSelect';
-
+  | 'JInputSelect'
+  | 'CustomUserSelect'
+  | 'CustomDeptSelect'
+  ;

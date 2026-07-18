@@ -133,6 +133,11 @@ export function useColumns(
     columns.forEach((item) => {
       const { customRender, slots } = item;
 
+      // 代码逻辑说明: 默认支持拖拽调整列宽（显式 resizable 配置优先）
+      if (item.resizable === undefined) {
+        item.resizable = true;
+      }
+
       handleItem(item, Reflect.has(item, 'ellipsis') ? !!item.ellipsis : !!ellipsis && !customRender && !slots);
     });
     return columns;
@@ -257,9 +262,15 @@ export function useColumns(
     } else {
       const columnKeys = (columns as (string | string[])[]).map((m) => m.toString());
       const newColumns: BasicColumn[] = [];
+      const currentColumns = unref(columnsRef) || [];
       cacheColumns.forEach((item) => {
+        // 代码逻辑说明: 保留当前列宽（列宽缓存恢复后，面板勾选/排序重建列时不被列定义覆盖）
+        const current = currentColumns.find((col) => (col.key || col.dataIndex) === (item.key || item.dataIndex));
         newColumns.push({
           ...item,
+          ...(current && typeof current.width === 'number' ? { width: current.width } : {}),
+          // 代码逻辑说明: 固定状态以当前列为准（缓存恢复的固定列在面板勾选/排序重建列时不丢失）
+          ...(current ? { fixed: current.fixed } : {}),
           defaultHidden: !columnKeys.includes(item.dataIndex?.toString() || (item.key as string)),
         });
       });
@@ -373,4 +384,3 @@ export function formatCell(text: string, format: CellFormat, record: Recordable,
     return text;
   }
 }
-
